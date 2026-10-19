@@ -1,9 +1,9 @@
 [
     {
         "id": 1,
-        "descricao": "Manuten\u00e7\u00e3o do carro",
-        "valor": 972.98,
-        "categoria": "reparos ve\u00edculo",
-        "data": "2026/08/19"
+        "descricao": "Compras do mes",
+        "valor": 1109.45,
+        "categoria": "mercado",
+        "data": "2026/10/19"
     }
 ]

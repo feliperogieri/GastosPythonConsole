@@ -5,7 +5,7 @@ import os
 ARQUIVO = "gastos.json"
 
 gastos = []
-categorias = [    
+categorias = [
     "alimentação",
     "transporte",
     "moradia",
@@ -19,9 +19,11 @@ categorias = [
     "presentes e doações",
     "outros",]
 
+
 def salvar_gasto():
     with open(ARQUIVO, "w", encoding="utf-8") as arquivo:
         json.dump(gastos, arquivo, indent=4, ensure_ascii=False)
+
 
 def adicionar_gasto():
     descricao = input("Digite a descrição do gasto: ")
@@ -36,8 +38,8 @@ def adicionar_gasto():
             return valor
     except ValueError:
         print("Erro: Digite um valor válido!")
-        return 
-    
+        return
+
     novo_gasto = {
         "id": len(gastos) + 1,
         "descricao": descricao,
@@ -48,13 +50,33 @@ def adicionar_gasto():
     gastos.append(novo_gasto)
     salvar_gasto()
     print("Gasto adicionado com sucesso!")
-    
 
-def listar_gasto():
-    with open(ARQUIVO, "r", encoding="utf-8" ) as arquivo:
-        dados = json.load(ARQUIVO)
-    for i in dados:
-        print(f"[{i['id']} {i['descricao']} {i['valor']} {i['categoria']} {i['data']}]" )
+
+def listar_gastos():
+    try:
+        with open(ARQUIVO, "r", encoding="utf-8") as arquivo:
+            gastos_salvos = json.load(arquivo)
+
+        if not gastos_salvos:
+            print("Nenhum gasto cadastrado!")
+            return
+
+        print("\n========= LISTA DE GASTOS =========")
+
+        for gasto in gastos_salvos:
+            print(f"\nID: {gasto['id']}")
+            print(f"Descrição: {gasto['descricao']}")
+            print(f"Valor: R$ {gasto['valor']:.2f}")
+            print(f"Categoria: {gasto['categoria']}")
+            print(f"Data: {gasto['data']}")
+            print("-" * 35)
+
+    except FileNotFoundError:
+        print("Nenhum gasto salvo ainda!")
+
+    except json.JSONDecodeError:
+        print("Erro: O arquivo JSON está vazio ou inválido!")
+
 
 print("=========MENU DE GASTOS=========")
 
@@ -94,4 +116,3 @@ while True:
         break
     else:
         print("Opção inválida. Selecione corretamente!")
-
