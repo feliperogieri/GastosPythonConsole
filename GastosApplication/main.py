@@ -77,6 +77,10 @@ def listar_gastos():
     except json.JSONDecodeError:
         print("Erro: O arquivo JSON está vazio ou inválido!")
 
+def editar_gasto():
+    
+    
+
 
 print("=========MENU DE GASTOS=========")
 
@@ -100,9 +104,10 @@ while True:
         adicionar_gasto()
     elif selecionar == 2:
         print("Você selecionou listar!")
-        listar_gasto()
+        listar_gastos()
     elif selecionar == 3:
         print("Você selecionou editar!")
+
     elif selecionar == 4:
         print("Vcoê selecionou excluir!")
     elif selecionar == 5:
