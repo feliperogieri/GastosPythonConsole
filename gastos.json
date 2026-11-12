@@ -4,6 +4,13 @@
         "descricao": "Compras do mes",
         "valor": 1109.45,
         "categoria": "mercado",
-        "data": "2026/10/19"
+        "data": "2026/12/10"
+    },
+    {
+        "id": 2,
+        "descricao": "Compras mercado",
+        "valor": 100.0,
+        "categoria": "alimentação",
+        "data": "2026/10/12"
     }
 ]
