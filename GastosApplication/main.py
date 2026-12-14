@@ -155,7 +155,8 @@ def excluir_gasto():
         return
 
     confirmar = input(f"Tem certeza que deseja excluir '{gasto_encontrado['descricao']}' (R$ {gasto_encontrado['valor']:.2f})? (s/n): ").lower
-    if confirma
+    if confirmar == "s":
+        
 
 
 def menu():
