@@ -1,9 +1,23 @@
 [
     {
         "id": 1,
+<<<<<<< HEAD
         "descricao": "Conta de luz",
         "valor": 214.2,
         "categoria": "contas",
         "data": "2026/07/28"
+=======
+        "descricao": "Compras do mes",
+        "valor": 1109.45,
+        "categoria": "mercado",
+        "data": "2026/12/10"
+    },
+    {
+        "id": 2,
+        "descricao": "Compras mercado",
+        "valor": 100.0,
+        "categoria": "alimentação",
+        "data": "2026/10/12"
+>>>>>>> 6fc3edbb63f0517fd15f32f3b0fe6d3215574a0f
     }
 ]
